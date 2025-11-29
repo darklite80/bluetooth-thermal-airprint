@@ -1,0 +1,16 @@
+# Configuration file (contains MAC address)
+config.sh
+
+# Temporary files
+*.tmp
+*.log
+
+# macOS
+.DS_Store
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

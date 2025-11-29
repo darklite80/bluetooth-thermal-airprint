@@ -1,0 +1,43 @@
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<service-group>
+  <name replace-wildcards="yes">{{PRINTER_DISPLAY_NAME}} @ %h</name>
+  <service>
+    <type>_ipp._tcp</type>
+    <subtype>_universal._sub._ipp._tcp</subtype>
+    <port>631</port>
+    <txt-record>txtver=1</txt-record>
+    <txt-record>qtotal=1</txt-record>
+    <txt-record>Transparent=T</txt-record>
+    <txt-record>URF=none</txt-record>
+    <txt-record>rp=printers/{{PRINTER_NAME}}</txt-record>
+    <txt-record>note={{PRINTER_LOCATION}}</txt-record>
+    <txt-record>product=({{PRINTER_DISPLAY_NAME}})</txt-record>
+    <txt-record>printer-state=3</txt-record>
+    <txt-record>printer-type=0x809046</txt-record>
+    <txt-record>pdl=application/octet-stream,image/urf,image/jpeg,image/png,application/pdf</txt-record>
+    <txt-record>Color=F</txt-record>
+    <txt-record>Duplex=F</txt-record>
+    <txt-record>Staple=F</txt-record>
+    <txt-record>Copies=T</txt-record>
+    <txt-record>Collate=F</txt-record>
+    <txt-record>Punch=F</txt-record>
+    <txt-record>Bind=F</txt-record>
+    <txt-record>Sort=F</txt-record>
+    <txt-record>Scan=F</txt-record>
+    <txt-record>Fax=F</txt-record>
+  </service>
+  <service>
+    <type>_printer._tcp</type>
+    <subtype>_universal._sub._printer._tcp</subtype>
+    <port>515</port>
+    <txt-record>txtver=1</txt-record>
+    <txt-record>qtotal=1</txt-record>
+    <txt-record>rp=printers/{{PRINTER_NAME}}</txt-record>
+    <txt-record>ty={{PRINTER_DISPLAY_NAME}}</txt-record>
+    <txt-record>note={{PRINTER_LOCATION}}</txt-record>
+    <txt-record>product=({{PRINTER_DISPLAY_NAME}})</txt-record>
+    <txt-record>priority=50</txt-record>
+    <txt-record>pdl=application/octet-stream,image/urf,image/jpeg,image/png,application/pdf</txt-record>
+  </service>
+</service-group>
